@@ -203,6 +203,10 @@ def infer_provider_class(provider: str) -> type[Provider[Any]]:  # noqa: C901
         from .nebius import NebiusProvider
 
         return NebiusProvider
+    elif provider == 'nvidia':
+        from .nvidia import NvidiaProvider
+
+        return NvidiaProvider
     elif provider == 'ovhcloud':
         from .ovhcloud import OVHcloudProvider
 
