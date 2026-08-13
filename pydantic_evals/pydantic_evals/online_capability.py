@@ -39,9 +39,9 @@ def _parse_traceparent(traceparent: str | None) -> SpanReference | None:
     if len(parts) != 4:
         return None
     trace_id, span_id = parts[1], parts[2]
-    if not trace_id or trace_id == '0' * 32:
+    if len(trace_id) != 32 or not trace_id.isxdigit() or trace_id == '0' * 32:
         return None
-    if not span_id or span_id == '0' * 16:
+    if len(span_id) != 16 or not span_id.isxdigit() or span_id == '0' * 16:
         return None
     return SpanReference(trace_id=trace_id, span_id=span_id)
 
