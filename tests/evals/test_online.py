@@ -245,6 +245,7 @@ async def test_legacy_sink_without_target_kwarg_is_wrapped_with_deprecation_warn
     assert set(calls[0]) == {'results', 'failures', 'context', 'span_reference'}
 
 
+@pytest.mark.anyio
 async def test_legacy_sink_warning_fires_once_per_class():
     """The back-compat shim warns the first time it wraps a given class, not every time.
 
