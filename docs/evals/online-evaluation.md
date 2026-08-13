@@ -664,7 +664,6 @@ from dataclasses import dataclass
 
 from pydantic_evals.evaluators import Evaluator, EvaluatorContext
 from pydantic_evals.online import run_evaluators
-from pydantic_evals.otel.span_tree import SpanTree
 
 
 @dataclass
@@ -695,7 +694,6 @@ async def main():
         expected_output=None,
         metadata=None,
         duration=0.5,
-        _span_tree=SpanTree(),
         attributes={},
         metrics={},
     )
@@ -726,7 +724,6 @@ from collections.abc import Sequence
 
 from pydantic_evals.evaluators import EvaluatorContext
 from pydantic_evals.online import SpanReference
-from pydantic_evals.otel.span_tree import SpanTree
 
 
 class MyContextSource:
@@ -758,7 +755,6 @@ def _make_context(
         expected_output=None,
         metadata=metadata,
         duration=duration,
-        _span_tree=SpanTree(),
         attributes={},
         metrics={},
     )
