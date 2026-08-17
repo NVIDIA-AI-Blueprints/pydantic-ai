@@ -275,7 +275,9 @@ async def test_run_evaluator():
     # Test with simple boolean result
     evaluator = SimpleEvaluator()
     results = await run_evaluator(evaluator, ctx)
-    adapter = TypeAdapter[Sequence[EvaluationResult] | EvaluatorFailure](Sequence[EvaluationResult] | EvaluatorFailure)
+    result_type = Sequence[EvaluationResult] | EvaluatorFailure
+    adapter = TypeAdapter(result_type)
+    assert isinstance(adapter, TypeAdapter)
     assert adapter.dump_python(results) == snapshot(
         [
             {
