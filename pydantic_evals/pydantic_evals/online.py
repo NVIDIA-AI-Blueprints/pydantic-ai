@@ -29,7 +29,6 @@ from __future__ import annotations
 import asyncio
 import functools
 import inspect
-import threading
 from collections.abc import Awaitable, Callable, Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -249,7 +248,7 @@ class OnlineEvaluator:
     """
 
     def __post_init__(self) -> None:
-        self.semaphore = threading.Semaphore(self.max_concurrency)
+        self.semaphore = anyio.Semaphore(self.max_concurrency)
 
 
 class EvaluatorContextSource(Protocol):
