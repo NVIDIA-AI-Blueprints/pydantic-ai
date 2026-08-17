@@ -383,8 +383,8 @@ async def test_evaluate_with_retried_task_and_evaluator(
 
     report = await example_dataset.evaluate(
         mock_async_task,
-        retry_task=RetryConfig(stop=stop_after_attempt(3)),
-        retry_evaluators=RetryConfig(stop=stop_after_attempt(3)),
+        retry_task=RetryConfig(stop=stop_after_attempt(4)),
+        retry_evaluators=RetryConfig(stop=stop_after_attempt(4)),
     )
 
     assert task_attempt == 3
